@@ -27,6 +27,7 @@ final class VersionManager
             'installable' => [
                 '^2.3.5' => "Machinjiri Cinnamon - v2.3.5",
                 '^2.3.6' => "Machinjiri Cinnamon - v2.3.6",
+                '^2.3.7' => "Machinjiri Cinnamon - v2.3.7",
             ]
         ];
     }
