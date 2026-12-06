@@ -5,6 +5,7 @@ namespace Machinjiri\Installer;
 use InvalidArgumentException;
 use Machinjiri\Installer\StarterKits\DefaultKit;
 use Machinjiri\Installer\StarterKits\Blog;
+use Machinjiri\Installer\StarterKits\Todo;
 
 final class StarterkitManager
 {
@@ -21,6 +22,7 @@ final class StarterkitManager
         $files = match (strtolower($starterKit)) {
             'default' => $this->defaultFiles($options),
             'blog' => Blog::files(),
+            'todo' => Todo::files(),
             'minimal' => [],
             default => throw new InvalidArgumentException('Unknown starter kit: ' . $starterKit),
         };
@@ -35,6 +37,7 @@ final class StarterkitManager
         return [
             'default' => 'Default Starter kit',
             'blog' => 'Blog Starter kit',
+            'todo' => 'Todo Starter kit',
             'minimal' => 'Minimal Starter kit - Just the structure created',
         ];
     }
