@@ -4,6 +4,7 @@ namespace Machinjiri\Installer\Tests;
 
 use Machinjiri\Installer\Commands\InstallCommand;
 use Machinjiri\Installer\InstallationManager;
+use Machinjiri\Installer\StarterkitManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -87,6 +88,27 @@ final class InstallerTest extends TestCase
         self::assertStringContainsString('DB_CONNECTION=sqlite', file_get_contents($projectDirectory . '/.env'));
         self::assertMatchesRegularExpression('/^APP_KEY=base64:/m', file_get_contents($projectDirectory . '/.env'));
         self::assertSame(0600, fileperms($projectDirectory . '/.env') & 0777);
+    }
+
+    public function testTodoStarterKitGeneratesFunctionalAppFiles(): void
+    {
+        $files = [];
+        $writer = static function (string $path, string $content) use (&$files): void {
+            $files[$path] = $content;
+        };
+
+        (new StarterkitManager('/tmp/todo-app'))->install('todo', $writer);
+
+        self::assertArrayHasKey('todo', StarterkitManager::startKits());
+        self::assertArrayHasKey('/tmp/todo-app/routes/web.php', $files);
+        self::assertArrayHasKey('/tmp/todo-app/app/Http/Controllers/TodoController.php', $files);
+        self::assertArrayHasKey('/tmp/todo-app/resources/views/todo.view.php', $files);
+        self::assertArrayHasKey('/tmp/todo-app/resources/views/layouts/todo.layout.php', $files);
+        self::assertArrayHasKey('/tmp/todo-app/public/src/css/main.css', $files);
+        self::assertArrayHasKey('/tmp/todo-app/public/src/js/app.js', $files);
+        self::assertStringContainsString('Router::get', $files['/tmp/todo-app/routes/web.php']);
+        self::assertStringContainsString('localStorage', $files['/tmp/todo-app/public/src/js/app.js']);
+        self::assertStringContainsString('clear-completed', $files['/tmp/todo-app/public/src/js/app.js']);
     }
 
     public function testFailedInstallCleansUpUnlessKeepOnErrorIsSet(): void

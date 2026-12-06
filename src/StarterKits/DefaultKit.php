@@ -125,6 +125,37 @@ PHP;
         <p>Your Machinjiri project is installed and ready. The essentials are in place - now make this space your own.</p>
         <div class="hero-status"><span class="status-check"><i class="fas fa-check" aria-hidden="true"></i></span> All systems ready to build</div>
       </div>
+      <svg class="cinnamon-art" viewBox="0 0 360 280" role="presentation" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cinnamon-bark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#C97850"/>
+            <stop offset="1" stop-color="#8D3E27"/>
+          </linearGradient>
+          <linearGradient id="cinnamon-inner" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F0B18B"/>
+            <stop offset="1" stop-color="#D98A62"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-17 180 140)">
+          <path d="M67 112h224M58 166h224" fill="none" stroke="#7C3422" stroke-linecap="round" stroke-width="40"/>
+          <path d="M67 107h224M58 161h224" fill="none" stroke="url(#cinnamon-bark)" stroke-linecap="round" stroke-width="31"/>
+          <path d="M75 107h207M66 161h207" fill="none" stroke="#F0B18B" stroke-linecap="round" stroke-width="2" opacity=".55"/>
+          <g fill="#F8E9E2" stroke="#A84D32" stroke-width="5">
+            <ellipse cx="67" cy="107" rx="14" ry="15"/>
+            <ellipse cx="58" cy="161" rx="14" ry="15"/>
+          </g>
+          <g fill="none" stroke="url(#cinnamon-inner)" stroke-linecap="round" stroke-width="5">
+            <path d="M61 111c3-8 12-9 13-2 1 5-7 9-9 4"/>
+            <path d="M52 165c3-8 12-9 13-2 1 5-7 9-9 4"/>
+          </g>
+        </g>
+        <g transform="translate(255 60)" fill="none" stroke="#A84D32" stroke-linecap="round" stroke-width="8">
+          <path d="M0 0v55M0 0 38 38M0 0l-38 38M0 0l13-43M0 0l-13-43"/>
+          <circle r="13" fill="#C97850" stroke="#7C3422" stroke-width="5"/>
+        </g>
+        <circle cx="91" cy="220" r="5" fill="#C97850"/>
+        <circle cx="300" cy="208" r="4" fill="#A84D32" opacity=".6"/>
+      </svg>
     </section>
 
     <div class="content-grid">
@@ -201,14 +232,14 @@ PHP;
           <p>Explore the framework and start shaping your application.</p>
         </div>
       </div>
-      <a href="https://github.com/mlangeni-group/machinjiri" class="docs-link" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/mlangeni-group/machinjiri/wiki" class="docs-link" target="_blank" rel="noopener noreferrer">
         Explore the docs <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
     </section>
   </main>
 
   <footer class="footer-meta">
-    <span>&copy; {$current} Mlangeni QuarterMaster</span>
+    <span>&copy; {$current} Precious Lyson | Mlangeni Group</span>
     <a href="mailto:precious.lyson@gmail.com"><i class="fas fa-life-ring" aria-hidden="true"></i> Need a hand?</a>
   </footer>
 </div>
@@ -644,18 +675,29 @@ body {
 
 :root {
     color-scheme: light;
-    --page: #f5f6fa;
-    --surface: #ffffff;
-    --surface-soft: #f8f9fc;
-    --text: #20243a;
-    --muted: #777d91;
-    --line: #e9eaf1;
-    --accent: #6958d6;
-    --accent-soft: #f0edff;
-    --green: #168a64;
-    --green-soft: #e9f7f1;
-    --shadow: 0 22px 65px rgba(34, 39, 72, .08), 0 2px 8px rgba(34, 39, 72, .03);
-    --radius: 1.25rem;
+    --bg: #F8F5F1;
+    --panel: #FFFFFF;
+    --panel-strong: #FFFFFF;
+    --border: #E7DED4;
+    --primary: #A84D32;
+    --primary-strong: #7C3422;
+    --primary-soft: #F8E9E2;
+    --text: #26211E;
+    --muted: #6F665F;
+    --success: #2F7D5B;
+    --warning: #A66A14;
+    --danger: #C73E37;
+    --info: #3D6689;
+    --shadow: 0 18px 40px rgba(86, 54, 41, 0.12);
+    --radius: 16px;
+    --page: var(--bg);
+    --surface: var(--panel);
+    --surface-soft: var(--panel-strong);
+    --line: var(--border);
+    --accent: var(--primary);
+    --accent-soft: var(--primary-soft);
+    --green: var(--success);
+    --green-soft: color-mix(in srgb, var(--success) 12%, var(--panel));
 }
 
 :root[data-theme="light"] {
@@ -664,33 +706,39 @@ body {
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --page: #11131b;
-    --surface: #1a1d28;
-    --surface-soft: #202431;
-    --text: #f0f1f8;
-    --muted: #a0a5b8;
-    --line: #303443;
-    --accent: #a99bff;
-    --accent-soft: #302b4c;
-    --green: #74d6b1;
-    --green-soft: #20382f;
-    --shadow: 0 22px 65px rgba(0, 0, 0, .24), 0 2px 8px rgba(0, 0, 0, .14);
+    --bg: #171311;
+    --panel: #201B18;
+    --panel-strong: #28211D;
+    --border: #3C332E;
+    --primary: #D98A62;
+    --primary-strong: #F1B18E;
+    --primary-soft: #4A2E24;
+    --text: #F5F0EB;
+    --muted: #BBB1A8;
+    --success: #72C69A;
+    --warning: #DDB66C;
+    --danger: #F07A72;
+    --info: #8CB4D6;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --page: #11131b;
-        --surface: #1a1d28;
-        --surface-soft: #202431;
-        --text: #f0f1f8;
-        --muted: #a0a5b8;
-        --line: #303443;
-        --accent: #a99bff;
-        --accent-soft: #302b4c;
-        --green: #74d6b1;
-        --green-soft: #20382f;
-        --shadow: 0 22px 65px rgba(0, 0, 0, .24), 0 2px 8px rgba(0, 0, 0, .14);
+        --bg: #171311;
+        --panel: #201B18;
+        --panel-strong: #28211D;
+        --border: #3C332E;
+        --primary: #D98A62;
+        --primary-strong: #F1B18E;
+        --primary-soft: #4A2E24;
+        --text: #F5F0EB;
+        --muted: #BBB1A8;
+        --success: #72C69A;
+        --warning: #DDB66C;
+        --danger: #F07A72;
+        --info: #8CB4D6;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
     }
 }
 
@@ -705,7 +753,7 @@ body {
     padding: 0 2rem;
     color: var(--text);
     background:
-        radial-gradient(ellipse at 8% 0%, rgba(116, 98, 222, .09), transparent 34rem),
+        radial-gradient(ellipse at 8% 0%, var(--primary-soft), transparent 34rem),
         var(--page);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -755,9 +803,9 @@ a {
     place-items: center;
     border-radius: .7rem;
     color: #fff;
-    background: linear-gradient(145deg, #8474ee, #5c4bc7);
+    background: linear-gradient(145deg, var(--primary), var(--primary-strong));
     font-size: .9rem;
-    box-shadow: 0 5px 12px rgba(105, 88, 214, .23);
+    box-shadow: 0 5px 12px rgba(124, 52, 34, .23);
 }
 
 .brand-period {
@@ -820,7 +868,7 @@ a {
     align-items: center;
     overflow: hidden;
     padding: 3.1rem 3.25rem;
-    border: 1px solid rgba(105, 88, 214, .16);
+    border: 1px solid var(--border);
     border-radius: 1.5rem;
     background: linear-gradient(115deg, var(--surface) 0%, var(--surface) 59%, var(--accent-soft) 100%);
     box-shadow: var(--shadow);
@@ -830,6 +878,18 @@ a {
     position: relative;
     z-index: 1;
     width: min(66%, 590px);
+}
+
+.cinnamon-art {
+    position: absolute;
+    top: 50%;
+    right: 3%;
+    width: min(38%, 350px);
+    height: auto;
+    overflow: visible;
+    opacity: .94;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 18px 18px rgba(86, 54, 41, .15));
 }
 
 .eyebrow {
@@ -1164,10 +1224,10 @@ a {
     gap: .65rem;
     min-height: 2.65rem;
     padding: 0 1rem;
-    border: 1px solid #6958d6;
+    border: 1px solid var(--primary);
     border-radius: .75rem;
-    color: #fff;
-    background: #6958d6;
+    color: var(--bg);
+    background: var(--primary);
     font-size: .75rem;
     font-weight: 650;
     text-decoration: none;
@@ -1175,7 +1235,8 @@ a {
 }
 
 .docs-link:hover {
-    background: #5543c3;
+    background: var(--primary-strong);
+    border-color: var(--primary-strong);
     transform: translateY(-1px);
 }
 
@@ -1224,6 +1285,12 @@ a {
         width: 75%;
     }
 
+    .cinnamon-art {
+        right: 1%;
+        width: 40%;
+        opacity: .7;
+    }
+
     .content-grid {
         grid-template-columns: 1fr;
     }
@@ -1262,6 +1329,15 @@ a {
 
     .hero-copy {
         width: 100%;
+    }
+
+    .cinnamon-art {
+        top: auto;
+        right: -.5rem;
+        bottom: -.8rem;
+        width: 58%;
+        opacity: .18;
+        transform: none;
     }
 
     .welcome-hero h1 {
@@ -1333,7 +1409,7 @@ CSS;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f6fa">
+    <meta name="theme-color" content="#F8F5F1">
     <title>Machinjiri - Installation complete</title>
     <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:3000/src/img/favicon-32x32.png">
     <script>
@@ -1360,6 +1436,8 @@ CSS;
             const isDark = root.dataset.theme
                 ? root.dataset.theme === 'dark'
                 : systemPrefersDark.matches;
+            document.querySelector('meta[name="theme-color"]')
+                .setAttribute('content', isDark ? '#171311' : '#F8F5F1');
             themeToggle.setAttribute('aria-pressed', String(isDark));
             themeToggle.setAttribute('aria-label', 'Switch to ' + (isDark ? 'light' : 'dark') + ' theme');
             themeToggle.querySelector('i').className = 'fas fa-' + (isDark ? 'sun' : 'moon');
