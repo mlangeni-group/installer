@@ -137,11 +137,11 @@ PHP;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F8F5F1">
     <title>Daymark - A little more focus</title>
-    {{ style('css/main.css') }}
+    <?= style('css/main.css') ?>
 </head>
 <body>
     @yield('content')
-    {{ script('js/app.js') }}
+    <?= script('js/app.js') ?>
 </body>
 </html>
 HTML;

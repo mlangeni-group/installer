@@ -487,7 +487,7 @@ PHP;
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     
-    {{ style('css/main.css') }}
+    <?= style('css/main.css') ?>
 </head>
 <body>
   
@@ -500,7 +500,7 @@ PHP;
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js">
   </script>
 
-  {{ script('js/app.js') }}
+  <?= script('js/app.js') ?>
 </body>
 </html>
 PHP;
