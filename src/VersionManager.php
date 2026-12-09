@@ -25,6 +25,8 @@ final class VersionManager
         return [
             'minimum' => '^2.3.5',
             'installable' => [
+                '^2.2.6' => "Machinjiri Cinnamon - v2.2.6",
+                '^2.3.2' => "Machinjiri Cinnamon - v2.3.2",
                 '^2.3.5' => "Machinjiri Cinnamon - v2.3.5",
                 '^2.3.6' => "Machinjiri Cinnamon - v2.3.6",
                 '^2.3.7' => "Machinjiri Cinnamon - v2.3.7",
