@@ -2,6 +2,7 @@
 
 namespace Machinjiri\Installer;
 
+use Exception;
 use InvalidArgumentException;
 use Machinjiri\Installer\StarterKits\DefaultKit;
 use Machinjiri\Installer\StarterKits\Blog;
@@ -29,6 +30,10 @@ final class StarterkitManager
 
         foreach ($files as $file) {
             $write($this->projectDir . $file['file'], $file['template']);
+
+            if ($starterKit == 'default') {
+                $this->copyIcons($this->projectDir);
+            }
         }
     }
 
@@ -47,5 +52,19 @@ final class StarterkitManager
         DefaultKit::getOptions($options);
 
         return DefaultKit::files();
+    }
+
+    private function copyIcons(string $projectDir): void 
+    {
+        $dir = realpath(__DIR__ . '/../res/icons/');
+        $icons = ['/icon-192.png', '/icon-512.png'];
+
+        foreach ($icons as $icon) {
+            $path = $dir . $icon;
+            if (!is_file($path)) throw new Exception('Unable to locate some project files. Kindly re-install the installer.');
+            $dest = $projectDir . '/public/icons';
+            @mkdir($dest);
+            @copy($path,  $dest . $icon);
+        }
     }
 }

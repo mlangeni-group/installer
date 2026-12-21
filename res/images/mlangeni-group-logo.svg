@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Mlangeni Group</title>
+  <style>
+    .wordmark { fill: #26211E; }
+    .wordmark-group { fill: #A84D32; }
+    @media (prefers-color-scheme: dark) {
+      .wordmark { fill: #F5F0EB; }
+      .wordmark-group { fill: #D98A62; }
+    }
+  </style>
+  <rect x="8" y="8" width="144" height="144" rx="36" fill="#A84D32"/>
+  <path d="M37 110V50L80 88L123 50V110" fill="none" stroke="#F8F5F1" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <circle cx="37" cy="110" r="10" fill="#2F7D5B" stroke="#F8F5F1" stroke-width="4"/>
+  <circle cx="80" cy="88" r="10" fill="#A66A14" stroke="#F8F5F1" stroke-width="4"/>
+  <circle cx="123" cy="110" r="10" fill="#3D6689" stroke="#F8F5F1" stroke-width="4"/>
+  <text class="wordmark" x="184" y="101" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="60" font-weight="700">Mlangeni</text>
+  <text class="wordmark-group" x="474" y="101" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="48" font-weight="600">Group</text>
+</svg>
