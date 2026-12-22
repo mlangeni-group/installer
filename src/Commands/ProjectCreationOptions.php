@@ -157,6 +157,11 @@ final readonly class ProjectCreationOptions
         }
 
         $name = $optionName ?? $argumentName;
+
+        if ($name == '/') {
+            $name = basename(getcwd());
+        }
+        
         if (($name === null || $name === '') && !$noInteraction) {
             $name = $io->ask('Project directory', 'machinjiri-app');
         } else {
