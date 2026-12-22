@@ -27,7 +27,8 @@
     "ext-zip": "*",
     "ext-pdo": "*",
     "ext-tokenizer": "*",
-    "ext-ctype": "*"
+    "ext-ctype": "*",
+    "php-school/cli-menu": "^4.5"
   },
   "require-dev": {
     "composer/composer": "^2.0",
