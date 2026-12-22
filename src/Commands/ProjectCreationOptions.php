@@ -45,7 +45,7 @@ final readonly class ProjectCreationOptions
         if (($frameworkVersion === null || $frameworkVersion === '') && !$noInteraction) {
             $availableVersions = VersionManager::installable();
             $frameworkVersion = count($availableVersions['installable']) > 1
-                ? Select::ask($io, 'Machinjiri framework version', $availableVersions['installable'], $availableVersions['minimum'])
+                ? Select::ask($input, 'Machinjiri framework version', $availableVersions['installable'], $availableVersions['minimum'])
                 : $availableVersions['minimum'];
         } elseif ($frameworkVersion === null || $frameworkVersion === '') {
             $frameworkVersion = VersionManager::installable()['minimum'];
@@ -67,7 +67,7 @@ final readonly class ProjectCreationOptions
 
         $database = $input->getOption('database');
         if ($database === null && !$noInteraction) {
-            $database = Select::ask($io, 'Database driver', [
+            $database = Select::ask($input, 'Database driver', [
                 'sqlite' => 'SQLite Database',
                 'mysql'  => 'MySQL Database',
                 'pgsql'  => 'Postgres Database'
@@ -91,7 +91,7 @@ final readonly class ProjectCreationOptions
 
         $starter = $input->getOption('starter');
         if ($starter === null && !$noInteraction) {
-            $starter = Select::ask($io, 'Starter kit', StarterkitManager::startKits(), 'default');
+            $starter = Select::ask($input, 'Starter kit', StarterkitManager::startKits(), 'default');
         } else {
             $starter ??= 'default';
         }
@@ -157,6 +157,11 @@ final readonly class ProjectCreationOptions
         }
 
         $name = $optionName ?? $argumentName;
+
+        if ($name == '/') {
+            $name = basename(getcwd());
+        }
+        
         if (($name === null || $name === '') && !$noInteraction) {
             $name = $io->ask('Project directory', 'machinjiri-app');
         } else {
