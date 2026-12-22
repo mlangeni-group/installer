@@ -1411,7 +1411,8 @@ CSS;
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#F8F5F1">
     <title>Machinjiri - Installation complete</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:3000/src/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <script>
         try {
             const theme = localStorage.getItem('machinjiri-theme');

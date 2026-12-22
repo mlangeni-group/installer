@@ -5,6 +5,7 @@ namespace Machinjiri\Installer\Commands;
 use InvalidArgumentException;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Machinjiri\Installer\Console\Select;
 use Machinjiri\Installer\ProjectValidator;
 use Machinjiri\Installer\StarterkitManager;
 use Machinjiri\Installer\VersionManager;
@@ -44,7 +45,7 @@ final readonly class ProjectCreationOptions
         if (($frameworkVersion === null || $frameworkVersion === '') && !$noInteraction) {
             $availableVersions = VersionManager::installable();
             $frameworkVersion = count($availableVersions['installable']) > 1
-                ? $io->choice('Machinjiri framework version', $availableVersions['installable'], $availableVersions['minimum'])
+                ? Select::ask($io, 'Machinjiri framework version', $availableVersions['installable'], $availableVersions['minimum'])
                 : $availableVersions['minimum'];
         } elseif ($frameworkVersion === null || $frameworkVersion === '') {
             $frameworkVersion = VersionManager::installable()['minimum'];
@@ -66,12 +67,11 @@ final readonly class ProjectCreationOptions
 
         $database = $input->getOption('database');
         if ($database === null && !$noInteraction) {
-            $database = $io->choice('Database driver', [
-                'sqlite' => 'SQLite Database', 
+            $database = Select::ask($io, 'Database driver', [
+                'sqlite' => 'SQLite Database',
                 'mysql'  => 'MySQL Database',
                 'pgsql'  => 'Postgres Database'
-            ],
-            'sqlite');
+            ], 'sqlite');
         } else {
             $database ??= 'sqlite';
         }
@@ -91,7 +91,7 @@ final readonly class ProjectCreationOptions
 
         $starter = $input->getOption('starter');
         if ($starter === null && !$noInteraction) {
-            $starter = $io->choice('Starter kit', StarterkitManager::startKits(), 'default');
+            $starter = Select::ask($io, 'Starter kit', StarterkitManager::startKits(), 'default');
         } else {
             $starter ??= 'default';
         }
