@@ -1,0 +1,34 @@
+name: PHPMD
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpmd:
+    name: PHP Mess Detector
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ctype, json, mbstring, openssl, pdo, pdo_sqlite, tokenizer, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Install PHPMD
+        run: composer global require phpmd/phpmd --no-interaction --no-progress
+
+      - name: Run PHPMD
+        run: phpmd src text cleancode,codesize,controversial,design,naming,unusedcode
