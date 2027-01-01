@@ -445,6 +445,7 @@ class Installer
         
         /* App Bootstrap Files */
         $write($this->projectDir . '/bootstrap/app.php', Bootstrap::bootstrapTemplate(), 0444);
+        $write($this->projectDir . '/tests/bootstrap.php', Bootstrap::testsBootstrapTemplate(), 0444);
         
         /* Root Config Files */
         $write($this->projectDir . '/phpunit.xml', Root::phpunitTemplate());

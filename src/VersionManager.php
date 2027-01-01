@@ -32,6 +32,7 @@ final class VersionManager
                 '^2.3.7' => "Machinjiri Cinnamon - v2.3.7",
                 '^2.3.8' => "Machinjiri Cinnamon - v2.3.8",
                 '^2.3.9' => "Machinjiri Cinnamon - v2.3.9",
+                '^2.4.0' => "Machinjiri Cinnamon - v2.4.0",
             ]
         ];
     }

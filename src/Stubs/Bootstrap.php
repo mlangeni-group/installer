@@ -3,6 +3,26 @@
 namespace Machinjiri\Installer\Stubs;
 
 class Bootstrap {
+
+    public static function testsBootstrapTemplate(): string { return <<<PHP
+<?php
+/*
+ * Application Bootstrapper for Testing
+ * This file initializes the Machinjiri application in a testing environment.
+ * It sets up the environment, loads configurations, and prepares the application for handling requests during tests.
+ */
+
+declare(strict_types=1);
+
+\$autoload = dirname(__DIR__) . '/vendor/autoload.php';
+
+if (!is_file(\$autoload)) {
+    throw new RuntimeException('Composer autoloader not found. Run composer install.');
+}
+
+require \$autoload;
+PHP;
+    }
     
     public static function bootstrapTemplate(): string { return <<<PHP
 <?php
